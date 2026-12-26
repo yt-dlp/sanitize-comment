@@ -10,7 +10,7 @@ runs:
       with:
         retries: 3
         script: |
-          async function sanitizeComment(pattern, replacer, preamble, owner, repo, comment_id, body) {
+          function sanitizeComment(pattern, replacer, preamble, body) {
             if (pattern.test(body)) {
               console.log(`Original comment body: ${JSON.stringify(body)}`);
               let sanitized = body.replace(pattern, replacer);
@@ -18,7 +18,6 @@ runs:
                 sanitized = preamble + sanitized;
               }
               console.log(`Sanitized comment body: ${JSON.stringify(sanitized)}`);
-              await github.rest.issues.updateComment({ owner, repo, comment_id, sanitized });
               return sanitized;
             } else {
               return body;
@@ -65,9 +64,10 @@ runs:
             /tr\.im/,
             /v\.gd/,
           ];
+          const link_pattern = new RegExp(`(https?://|[\\s(<])(${link_patterns.map(x => x.source).join('|')})/`, 'g');
           const cmd_preamble = "> [!CAUTION]\n> This comment has been sanitized because it contained a potentially dangerous command. **DO NOT** run any commands seen in previous versions of this comment\n\n";
-          const cmd_pattern = new RegExp('(iex\\s*\\(irm.+|curl\\s+[^\\|\\n]+\\|\\s*(ba|z)?sh.*)', 'g');
           const cmd_replacer = '[potentially dangerous command removed]';
+          const cmd_pattern = new RegExp('(iex\\s*\\(irm.+|curl\\s+[^\\|\\n]+\\|\\s*(ba|z)?sh.*)', 'g');
 
           const comment = context.payload.comment;
           const { owner, repo } = context.repo;
@@ -98,10 +98,11 @@ runs:
             console.log('No suspicious links found.');
           } else {
             let body = comment.body;
-            const link_pattern = new RegExp(`(https?://|[\\s(<])(${link_patterns.map(x => x.source).join('|')})/`, 'g');
-            body = await sanitizeComment(link_pattern, link_replacer, link_preamble, owner, repo, comment_id, body);
-            body = await sanitizeComment(cmd_pattern, cmd_replacer, cmd_preamble, owner, repo, comment_id, body);
+            body = sanitizeComment(link_pattern, link_replacer, link_preamble, body);
+            body = sanitizeComment(cmd_pattern, cmd_replacer, cmd_preamble, body);
             if (body === comment.body) {
               console.log('No suspicious links found.');
+            } else {
+              await github.rest.issues.updateComment({ owner, repo, comment_id, body });
             }
           }
