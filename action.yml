@@ -79,6 +79,8 @@ runs:
           console.log(`Comment author: ${JSON.stringify(commenter)}`);
           console.log(`Comment author ID: ${comment.user.id}`);
 
+          const reply_to_issue = process.env.REPLY_TO_ISSUE;
+
           if (owner === commenter) {
             var exempt = true;
           } else {
@@ -104,5 +106,13 @@ runs:
               console.log('No suspicious content found.');
             } else {
               await github.rest.issues.updateComment({ owner, repo, comment_id, body });
+              if (reply_to_issue === 'true') {
+                await github.rest.issues.createComment({
+                  issue_number: context.issue.number,
+                  owner: owner,
+                  repo: repo,
+                  body: `The comment submitted by **${JSON.stringify(commenter)}** contained a suspicious link or command. **DO NOT** follow any links or run any commands seen in that comment!`
+                });
+              }
             }
           }
