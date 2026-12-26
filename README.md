@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Sanitize comment
-        uses: yt-dlp/sanitize-comment@v1
+        uses: yt-dlp/sanitize-comment@d8158de5f42d5ca63bee0f914b2e0a83ebd77c45 # v1.1.0
 ```
 In the above example, the sanitize-comment action is only triggered if the repository has a `SANITIZE_COMMENT` variable set.
 Additionally, the second condition restricts it to run on issues only. It can be removed if you want to sanitize pull request comments as well.
@@ -36,11 +36,11 @@ jobs:
     name: Sanitize comment
     permissions:
       issues: write # Needed by yt-dlp/sanitize-comment to edit comments
-    env:
-      ALLOW_EXEMPTIONS: true
     runs-on: ubuntu-latest
     steps:
       - name: Sanitize comment
+        env:
+          ALLOW_EXEMPTIONS: true
         uses: yt-dlp/sanitize-comment@v1
 ```
 
@@ -53,10 +53,10 @@ jobs:
     name: Sanitize comment
     permissions:
       issues: write # Needed by yt-dlp/sanitize-comment to edit comments
-    env:
-      REPLY_TO_ISSUE: true
     runs-on: ubuntu-latest
     steps:
       - name: Sanitize comment
+        env:
+          REPLY_TO_ISSUE: true
         uses: yt-dlp/sanitize-comment@v1
 ```
