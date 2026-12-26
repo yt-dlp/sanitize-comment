@@ -79,7 +79,7 @@ runs:
           console.log(`Comment author: ${JSON.stringify(commenter)}`);
           console.log(`Comment author ID: ${comment.user.id}`);
 
-          if (false) {
+          if (owner === commenter) {
             var exempt = true;
           } else {
             try {
@@ -94,7 +94,7 @@ runs:
             }
           }
 
-          if (exempt) {
+          if (false) {
             console.log('No suspicious links found.');
           } else {
             let body = comment.body;
