@@ -10,7 +10,7 @@ runs:
       with:
         retries: 3
         script: |
-          function sanitizeComment(pattern, replacer, preamble, owner, repo, comment_id, body) {
+          async function sanitizeComment(pattern, replacer, preamble, owner, repo, comment_id, body) {
             if (pattern.test(body)) {
               console.log(`Original comment body: ${JSON.stringify(body)}`);
               let sanitized = body.replace(pattern, replacer);
@@ -99,8 +99,8 @@ runs:
           } else {
             let body = comment.body;
             const link_pattern = new RegExp(`(https?://|[\\s(<])(${link_patterns.map(x => x.source).join('|')})/`, 'g');
-            body = sanitizeComment(link_pattern, link_replacer, link_preamble, owner, repo, comment_id, body);
-            body = sanitizeComment(cmd_pattern, cmd_replacer, cmd_preamble, owner, repo, comment_id, body);
+            body = await sanitizeComment(link_pattern, link_replacer, link_preamble, owner, repo, comment_id, body);
+            body = await sanitizeComment(cmd_pattern, cmd_replacer, cmd_preamble, owner, repo, comment_id, body);
             if (body === comment.body) {
               console.log('No suspicious links found.');
             }
