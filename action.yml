@@ -94,7 +94,7 @@ runs:
             }
           }
 
-          if (false) {
+          if (exempt) {
             console.log('No suspicious links found.');
           } else {
             let body = comment.body;
