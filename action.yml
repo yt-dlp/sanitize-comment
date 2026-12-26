@@ -79,7 +79,7 @@ runs:
           console.log(`Comment author: ${JSON.stringify(commenter)}`);
           console.log(`Comment author ID: ${comment.user.id}`);
 
-          if (owner === commenter) {
+          if (false) {
             var exempt = true;
           } else {
             try {
