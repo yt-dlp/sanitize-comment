@@ -95,13 +95,13 @@ runs:
           }
 
           if (exempt) {
-            console.log('No suspicious links found.');
+            console.log('No suspicious content found.');
           } else {
             let body = comment.body;
             body = sanitizeComment(link_pattern, link_replacer, link_preamble, body);
             body = sanitizeComment(cmd_pattern, cmd_replacer, cmd_preamble, body);
             if (body === comment.body) {
-              console.log('No suspicious links found.');
+              console.log('No suspicious content found.');
             } else {
               await github.rest.issues.updateComment({ owner, repo, comment_id, body });
             }
