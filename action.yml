@@ -83,7 +83,7 @@ runs:
 
           if (allow_exemptions !== 'true') {
             var exempt = false;
-          } elif (owner === commenter) {
+          } else if (owner === commenter) {
             var exempt = true;
           } else {
             try {
