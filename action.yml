@@ -79,7 +79,11 @@ runs:
           console.log(`Comment author: ${JSON.stringify(commenter)}`);
           console.log(`Comment author ID: ${comment.user.id}`);
 
-          if (owner === commenter) {
+          const allow_exemptions = process.env.ALLOW_EXEMPTIONS;
+
+          if (allow_exemptions !== 'true') {
+            var exempt = false;
+          } else if (owner === commenter) {
             var exempt = true;
           } else {
             try {
