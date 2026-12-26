@@ -14,7 +14,7 @@ runs:
             if (pattern.test(body)) {
               console.log(`Original comment body: ${JSON.stringify(body)}`);
               let sanitized = body.replace(pattern, replacer);
-              if (!body.trimStart().startsWith(preamble.trim())) {
+              if (!body.includes(preamble.trim())) {
                 sanitized = preamble + sanitized;
               }
               console.log(`Sanitized comment body: ${JSON.stringify(sanitized)}`);
