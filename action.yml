@@ -114,7 +114,7 @@ runs:
                   issue_number: context.issue.number,
                   owner: owner,
                   repo: repo,
-                  body: `The comment submitted by **${JSON.stringify(commenter)}** contained a suspicious link or command. **DO NOT** follow any links or run any commands seen in that comment!`
+                  body: `**CAUTION**: The comment submitted by **${JSON.stringify(commenter)}** contained a suspicious link or command. **DO NOT** follow any links or run any commands seen in that comment!`
                 });
               }
             }
